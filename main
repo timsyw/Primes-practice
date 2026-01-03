@@ -1,0 +1,30 @@
+def try_user_input_int(entered_value):
+    print(entered_value)
+    while True:
+        try:
+            user_input = int(input("Response: "))
+            break
+        except ValueError:
+            print("Please input a number that is an integer!")
+    return user_input
+
+
+def basic_check_for_prime(userInputN):
+    if userInputN < 2:
+        return False
+    else:
+        for i in range(2, userInputN):
+            if i * i > userInputN:
+                break
+            if userInputN % i == 0:
+                return False
+
+    return True
+
+
+userN = try_user_input_int("Please enter an Integer to check if it is prime.")
+while userN <= 0:
+    userN = try_user_input_int("Please only enter a positive integer.")
+
+numberIsPrime = basic_check_for_prime(userN)
+
